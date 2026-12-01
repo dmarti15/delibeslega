@@ -53,6 +53,17 @@ a.plan:focus-visible{outline:3px solid var(--target);outline-offset:3px}
 .feedlist .ftx small{display:block;color:var(--muted);font-size:.82rem}
 .feedlist .vacio{justify-content:center;color:var(--muted)}
 @keyframes entra{from{transform:translateY(-8px);opacity:0}}
+/* PC: planes en una fila horizontal arriba; ranking y logros en dos columnas debajo */
+@media (min-width:900px){
+  header,.wrap{max-width:1320px;margin-left:auto;margin-right:auto;width:100%}
+  header{padding-left:24px;padding-right:24px}
+  .wrap{padding:8px 24px 40px}
+  .fila{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);
+    overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 14px;margin:0 -4px;scrollbar-width:thin}
+  .fila>.plan{scroll-snap-align:start}
+  .abajo{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;margin-top:34px}
+  .abajo .general,.abajo .feed{margin-top:0}
+}
 .tbl{--acc:#15803D}.cn{--acc:#0E7490}.ing{--acc:#B91C1C}
 .soc{--acc:#2E7D9A}.mat{--acc:#C2410C}.len{--acc:#7C3AED}
 </style>
@@ -66,26 +77,26 @@ a.plan:focus-visible{outline:3px solid var(--target);outline-offset:3px}
 <div class="wrap">
   <p class="intro">Elige un plan para repasar. Tu nombre sirve para todos los rankings.</p>
   <h2 class="h2">📌 Planes actuales</h2>
-  <div class="planes" id="actuales">
+  <div class="planes fila" id="actuales">
     <a class="plan mat" href="fracciones/">
       <span class="ic">🍕</span><span class="asig">Matemáticas</span>
       <h2>Fracciones</h2>
       <p>Leer, representar y comparar fracciones, equivalentes, números mixtos, fracción de una cantidad y operaciones.</p>
-      <p class="entrega" data-entrega="2026-12-01"></p>
+      <p class="entrega" data-entrega="2026-12-02"></p>
       <div class="pie"><span class="st" data-juego="fracciones" data-tipo="examen"></span><span class="ir">Jugar</span></div>
     </a>
     <a class="plan len" href="lengua2/">
       <span class="ic">✍️</span><span class="asig">Lengua · Plan 2</span>
       <h2>El adjetivo, tildes, la h, prefijos y sufijos</h2>
       <p>Adjetivos y sus grados, tildes en diptongos e hiatos, la letra h, primitivas y derivadas, prefijos y sufijos.</p>
-      <p class="entrega" data-entrega="2026-12-02"></p>
+      <p class="entrega" data-entrega="2026-11-30"></p>
       <div class="pie"><span class="st" data-juego="lengua2" data-tipo="examen"></span><span class="ir">Jugar</span></div>
     </a>
     <a class="plan cn" href="naturales/">
       <span class="ic">🔬</span><span class="asig">Ciencias Naturales</span>
       <h2>La nutrición</h2>
       <p>Aparatos digestivo, circulatorio, respiratorio y excretor, alimentación sana y ejercicio.</p>
-      <p class="entrega" data-entrega="2026-12-02"></p>
+      <p class="entrega" data-entrega="2026-12-03"></p>
       <div class="pie"><span class="st" data-juego="naturales" data-tipo="examen"></span><span class="ir">Jugar</span></div>
     </a>
     <a class="plan ing" href="ingles/">
@@ -103,7 +114,7 @@ a.plan:focus-visible{outline:3px solid var(--target);outline-offset:3px}
   </div>
   <details class="pasados" id="pasadosBox">
     <summary>📚 Planes pasados <span class="note">(para repasar)</span></summary>
-    <div class="planes" id="pasados">
+    <div class="planes fila" id="pasados">
     <a class="plan mat" href="mates/">
       <span class="ic">🔢</span><span class="asig">Matemáticas</span>
       <h2>Múltiplos, divisores y poliedros</h2>
@@ -124,6 +135,7 @@ a.plan:focus-visible{outline:3px solid var(--target);outline-offset:3px}
     </a>
     </div>
   </details>
+  <div class="abajo">
   <section class="general">
     <h2 class="h2">🏆 Ranking general</h2>
     <p class="intro" style="margin:0 0 10px">Todas las asignaturas juntas.</p>
@@ -134,6 +146,7 @@ a.plan:focus-visible{outline:3px solid var(--target);outline-offset:3px}
     <h2 class="h2">🏅 Últimos logros</h2>
     <ol class="feedlist" id="feed"><li class="vacio">Cargando…</li></ol>
   </section>
+  </div>
 </div>
 <script src="comun/comun.js"></script>
 <script src="comun/logros.js"></script>
