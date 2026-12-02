@@ -26,3 +26,6 @@ importar.sql
 datos-netlify.json
 importar.sql
 .wrangler/
+
+# Vuelta a Netlify: datos exportados de D1 (no subir a GitHub)
+datos-d1.json

@@ -140,3 +140,16 @@ dialog .codigo{margin-top:12px;font-weight:700;color:var(--muted);font-size:.88r
 dialog .codigo b{font-family:"Baloo 2",Nunito,sans-serif;font-size:1.35rem;color:var(--ink);letter-spacing:2px}
 dialog .soy{margin:4px 0 12px}
 dialog .soy .btn{width:100%;padding:12px}
+/* Aviso de mudanza (solo fuera de Netlify, lo pone comun.js): tapa toda la página */
+dialog.mudanza{max-width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:24px;
+  padding:28px 26px 24px;text-align:center;background:#FFFBEB;color:#431407;box-shadow:0 10px 0 #F59E0B,0 20px 60px rgba(0,0,0,.4)}
+dialog.mudanza::backdrop{background:rgba(15,30,42,.82);backdrop-filter:blur(6px)}
+.mudanza .mic{font-size:4rem;line-height:1}
+.mudanza h2{font-family:"Baloo 2",Nunito,sans-serif;font-size:2.2rem;line-height:1.1;margin:8px 0 10px}
+.mudanza p{margin:0 0 10px;font-weight:700;line-height:1.45}
+.mudanza .mweb{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:1.6rem;color:#C2410C;word-break:break-word;margin-bottom:16px}
+.mudanza .mir{display:inline-block;background:#C2410C;color:#fff;border-radius:999px;padding:14px 28px;font-weight:800;font-size:1.2rem;
+  text-decoration:none;box-shadow:0 5px 0 #7C2D12;margin-bottom:18px}
+.mudanza .mir:focus-visible{outline:3px solid #2563EB;outline-offset:3px}
+.mudanza .mpq{font-size:.92rem;color:#6B3A1E}
+@media (max-width:560px){dialog.mudanza{padding:22px 18px 18px}.mudanza h2{font-size:1.8rem}.mudanza .mweb{font-size:1.3rem}}

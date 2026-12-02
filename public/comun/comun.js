@@ -43,7 +43,53 @@ function newId() {
 })();
 let profile = LS.get("profile", null) || { id: newId(), alias: "" };
 if (!profile.id) profile.id = newId();
+// Llegada desde la web antigua (Cloudflare): el enlace del aviso trae el jugador en #perfil=...
+// para que siga siendo el mismo sin tener que volver a poner el nombre.
+(function perfilDelEnlace() {
+  const m = location.hash.match(/^#perfil=([^&]+)/);
+  if (!m) return;
+  try {
+    const p = JSON.parse(decodeURIComponent(m[1]));
+    if (p && typeof p.id === "string" && typeof p.alias === "string" && p.alias) profile = { id: p.id, alias: p.alias };
+  } catch (e) {}
+  history.replaceState(null, "", location.pathname + location.search);
+})();
 LS.set("profile", profile);
+
+/* ---------- aviso de mudanza ----------
+   La web vive en Netlify. Si se abre en otra dirección (la antigua de Cloudflare), una pantalla
+   que no se puede cerrar tapa la página y lleva a la misma página en la web nueva.
+   Con ?mudanza se puede ver en local. */
+const WEB_NUEVA = "https://delibeslega.netlify.app";
+(function avisoMudanza() {
+  const h = location.hostname, local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(h) || location.protocol === "file:";
+  if (h.endsWith("netlify.app") || (local && !/[?&]mudanza\b/.test(location.search))) return;
+  const destino = WEB_NUEVA + location.pathname + (profile.alias ? "#perfil=" + encodeURIComponent(JSON.stringify({ id: profile.id, alias: profile.alias })) : "");
+  const d = document.createElement("dialog");
+  d.className = "mudanza";
+  d.setAttribute("aria-labelledby", "mudTit");
+  d.innerHTML = `<div class="mic" aria-hidden="true">🚚</div>
+    <h2 id="mudTit">¡Nos hemos mudado!</h2>
+    <p>Los planes de trabajo ya no se usan en esta dirección. Ahora están en:</p>
+    <p class="mweb">delibeslega.netlify.app</p>
+    <a class="mir"></a>
+    <p class="mpq"><b>¿Por qué?</b> Esta web estaba en Cloudflare. Cuando hay partido de fútbol en España,
+      se bloquean muchas webs de Cloudflare (para frenar a quien pone los partidos sin permiso)
+      y esta también dejaba de funcionar. En la dirección nueva no pasa.</p>
+    <p class="mpq">${profile.alias ? `Tu nombre (<b>${esc(profile.alias)}</b>), tus estrellas y tus logros te esperan allí. ` : ""}Lo que hagas aquí ya no se guardaría.</p>`;
+  const a = d.querySelector(".mir");
+  a.href = destino; a.textContent = "Ir a la web nueva →";
+  // No se puede cerrar: ni con Esc ni dejando que el juego de detrás reciba teclas
+  // (Chrome a veces deja cerrar con Esc aunque se impida: si se cierra, se vuelve a abrir)
+  d.addEventListener("cancel", e => e.preventDefault());
+  d.addEventListener("close", () => { if (!d.open) d.showModal(); });
+  window.addEventListener("keydown", e => { if (e.key === "Escape") e.preventDefault(); e.stopImmediatePropagation(); }, true);
+  document.documentElement.style.overflow = "hidden";
+  [...document.body.children].forEach(el => el.inert = true);
+  document.body.appendChild(d);
+  d.showModal();
+  a.focus();
+})();
 
 /* ---------- estado del plan ---------- */
 let CFG = { juego: null, secciones: {}, ach: [] };
